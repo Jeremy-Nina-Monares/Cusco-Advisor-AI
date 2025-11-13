@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cusco Advisor AI - Paquetes turísticos exclusivos en Cusco con inteligencia artificial. Descubre Machu Picchu, Valle Sagrado y más destinos increíbles.">
+    <meta name="keywords" content="turismo cusco, machu picchu, valle sagrado, tours cusco, viajes peru, cusco advisor, turismo inteligente">
+    <title>Cusco Advisor AI - Descubre Cusco con Inteligencia Artificial</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========== PALETA DE COLORES MEJORADA ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Paleta armoniosa tierra-cielo */
+            --primary-color: #C89B3F; /* Dorado cálido */
+            --secondary-color: #7B5E3B; /* Tierra profunda */
+            --accent-color: #6B9B8E; /* Verde salvia */
+            --accent-warm: #D97642; /* Terracota */
+            --dark-color: #2C2416;
+            --light-bg: #F7F4EF; /* Beige claro */
+            --white: #FFFFFF;
+            --gray-soft: #A8998E;
+            --transition: all 0.3s ease;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            overflow-x: hidden;
+            background: var(--light-bg);
+        }
+        
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(44, 36, 22, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 5%;
+            background: rgba(44, 36, 22, 0.98);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        /* ========== HERO SECTION ========== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 36, 22, 0.4), rgba(123, 94, 59, 0.3)), 
+                        url('https://images.unsplash.com/photo-1587595431973-160d0d94add1?q=80&w=2076') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--dark-color);
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent-warm);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(200, 155, 63, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        /* ========== SECCIÓN DE PAQUETES ========== */
+        .packages {
+            padding: 5rem 5%;
+            background: var(--light-bg);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .package-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(123, 94, 59, 0.15);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .package-card.animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(123, 94, 59, 0.25);
+        }
+        
+        .package-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .package-content {
+            padding: 1.5rem;
+        }
+        
+        .package-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+        
+        .package-title {
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .package-duration {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .package-price {
+            font-size: 1.5rem;
+            color: var(--accent-warm);
+            font-weight: 700;
+        }
+        
+        .package-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        /* ========== DEMO SECTION ========== */
+        .demo {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--secondary-color), var(--dark-color));
+            color: var(--white);
+        }
+        
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .demo-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .demo-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .demo-video {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .demo-video iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--dark-color);
+            color: var(--white);
+            padding: 3rem 5%;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .footer-section a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-color);
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+        
+        .developer-credit {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        /* ========== ANIMACIONES ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: rgba(44, 36, 22, 0.98);
+                width: 100%;
+                padding: 2rem;
+                transition: var(--transition);
+                gap: 1rem;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .demo-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-mountain"></i>
+                Cusco Advisor AI
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#paquetes">Paquetes</a></li>
+                <li><a href="#demo">Demo</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Descubre Cusco con Inteligencia 🇵🇪</h1>
+            <p>Paquetes exclusivos, experiencias únicas y recomendaciones impulsadas por inteligencia artificial</p>
+            <div class="hero-buttons">
+                <a href="#paquetes" class="btn btn-primary">
+                    <i class="fas fa-compass"></i>
+                    Ver Paquetes
+                </a>
+                <a href="#contacto" class="btn btn-secondary">
+                    <i class="fas fa-phone"></i>
+                    Contáctanos
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="packages" id="paquetes">
+        <h2 class="section-title">Nuestros Paquetes Turísticos</h2>
+        <p class="section-subtitle">Experiencias diseñadas con inteligencia artificial para tu viaje perfecto</p>
+        
+        <div class="packages-grid">
+            <!-- Paquete 1 -->
+            <div class="package-card reveal">
+                <img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?q=80&w=800" alt="Cusco 4D/3N" class="package-image">
+                <div class="package-content">
+                    <div class="package-header">
+                        <div>
+                            <h3 class="package-title">Cusco 4D/3N – Tradicional Imperdible</h3>
+                            <p class="package-duration">
+                                <i class="far fa-clock"></i>
+                                4 días / 3 noches
+                            </p>
+                        </div>
+                        <div class="package-price">$480</div>
+                    </div>
+                    <p class="package-description">
+                        Explora lo mejor de Cusco en cuatro días inolvidables. Descubre su historia, cultura y paisajes ancestrales.
+                    </p>
+                    <a href="paquete-1.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-info-circle"></i>
+                        Ver Detalles
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Paquete 2 -->
+            <div class="package-card reveal">
+                <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?q=80&w=800" alt="Machu Picchu" class="package-image">
+                <div class="package-content">
+                    <div class="package-header">
+                        <div>
+                            <h3 class="package-title">Machu Picchu Full Day</h3>
+                            <p class="package-duration">
+                                <i class="far fa-clock"></i>
+                                1 día
+                            </p>
+                        </div>
+                        <div class="package-price">$320</div>
+                    </div>
+                    <p class="package-description">
+                        Vive una experiencia mágica en la Ciudadela Inca de Machu Picchu, Patrimonio de la Humanidad.
+                    </p>
+                    <a href="paquete-2.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-info-circle"></i>
+                        Ver Detalles
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Paquete 3 -->
+            <div class="package-card reveal">
+                <img src="https://www.boletomachupicchu.com/gutblt/wp-content/images/cusco-sacred-valley-incas.jpg?q=80&w=800" alt="Valle Sagrado" class="package-image">
+                <div class="package-content">
+                    <div class="package-header">
+                        <div>
+                            <h3 class="package-title">Valle Sagrado de los Incas</h3>
+                            <p class="package-duration">
+                                <i class="far fa-clock"></i>
+                                1 día
+                            </p>
+                        </div>
+                        <div class="package-price">$70</div>
+                    </div>
+                    <p class="package-description">
+                        Conoce el corazón agrícola y espiritual de los Incas con pueblos pintorescos y centros arqueológicos.
+                    </p>
+                    <a href="paquete-3.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-info-circle"></i>
+                        Ver Detalles
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Paquete 4 -->
+            <div class="package-card reveal">
+                <img src="https://www.boletomachupicchu.com/gutblt/wp-content/uploads/2018/06/montana-siete-colores-informacion.jpg?q=80&w=800" alt="Montaña 7 Colores" class="package-image">
+                <div class="package-content">
+                    <div class="package-header">
+                        <div>
+                            <h3 class="package-title">Montaña de 7 Colores</h3>
+                            <p class="package-duration">
+                                <i class="far fa-clock"></i>
+                                1 día
+                            </p>
+                        </div>
+                        <div class="package-price">$45</div>
+                    </div>
+                    <p class="package-description">
+                        Aventura inolvidable a más de 5,000 m.s.n.m. contemplando paisajes naturales sorprendentes.
+                    </p>
+                    <a href="paquete-4.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-info-circle"></i>
+                        Ver Detalles
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Paquete 5 -->
+            <div class="package-card reveal">
+                <img src="https://www.boletomachupicchu.com/gutblt/wp-content/images/salineras-1.jpg?q=80&w=800" alt="Maras Moray" class="package-image">
+                <div class="package-content">
+                    <div class="package-header">
+                        <div>
+                            <h3 class="package-title">Maras – Moray y Salineras</h3>
+                            <p class="package-duration">
+                                <i class="far fa-clock"></i>
+                                Medio día
+                            </p>
+                        </div>
+                        <div class="package-price">$40</div>
+                    </div>
+                    <p class="package-description">
+                        Descubre la sabiduría agrícola inca y las impresionantes terrazas salineras de Maras.
+                    </p>
+                    <a href="paquete-5.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-info-circle"></i>
+                        Ver Detalles
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Paquete 6 -->
+            <div class="package-card reveal">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/fc/1c/55/caption.jpg?q=80&w=800" alt="City Tour" class="package-image">
+                <div class="package-content">
+                    <div class="package-header">
+                        <div>
+                            <h3 class="package-title">City Tour Cusco</h3>
+                            <p class="package-duration">
+                                <i class="far fa-clock"></i>
+                                Medio día
+                            </p>
+                        </div>
+                        <div class="package-price">$35</div>
+                    </div>
+                    <p class="package-description">
+                        Recorrido esencial por los principales atractivos de la ciudad imperial y sus alrededores.
+                    </p>
+                    <a href="paquete-6.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-info-circle"></i>
+                        Ver Detalles
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Paquete 7 -->
+            <div class="package-card reveal">
+                <img src="https://www.machupicchubuspackers.com/datages.image/images/es_gallery/laguna-humantay-cusco0320240815-034534.jpg?q=80&w=800" alt="Laguna Humantay" class="package-image">
+                <div class="package-content">
+                    <div class="package-header">
+                        <div>
+                            <h3 class="package-title">Laguna Humantay Full Day</h3>
+                            <p class="package-duration">
+                                <i class="far fa-clock"></i>
+                                1 día
+                            </p>
+                        </div>
+                        <div class="package-price">$55</div>
+                    </div>
+                    <p class="package-description">
+                        Caminata mágica hacia una de las lagunas más hermosas del Perú al pie del nevado Salkantay.
+                    </p>
+                    <a href="paquete-7.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-info-circle"></i>
+                        Ver Detalles
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Paquete 8 -->
+            <div class="package-card reveal">
+                <img src="https://www.caminosalkantay.com/blog/wp-content/uploads/2023/06/Ofrenda-a-la-Pachamama.jpg?q=80&w=800" alt="Cusco Místico" class="package-image">
+                <div class="package-content">
+                    <div class="package-header">
+                        <div>
+                            <h3 class="package-title">Cusco Místico – Experiencia Espiritual</h3>
+                            <p class="package-duration">
+                                <i class="far fa-clock"></i>
+                                2 días / 1 noche
+                            </p>
+                        </div>
+                        <div class="package-price">$280</div>
+                    </div>
+                    <p class="package-description">
+                        Sumérgete en el lado espiritual de los Andes con ceremonias ancestrales guiadas por un chamán.
+                    </p>
+                    <a href="paquete-8.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-info-circle"></i>
+                        Ver Detalles
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="demo" id="demo">
+        <div class="demo-container">
+            <div class="demo-content reveal">
+                <h2>Vive la experiencia antes de viajar ✨</h2>
+                <p>
+                    Explora nuestras rutas virtuales y siente la energía del Cusco antes de tu viaje. 
+                    Utilizamos tecnología de inteligencia artificial para recomendarte los mejores destinos 
+                    según tus preferencias, presupuesto y tiempo disponible.
+                </p>
+                <p>
+                    Cada paquete está diseñado con información actualizada, reviews de viajeros y datos en tiempo real 
+                    para garantizar tu mejor experiencia en la capital del Imperio Inca.
+                </p>
+                <a href="#contacto" class="btn btn-primary">
+                    <i class="fas fa-vr-cardboard"></i>
+                    Explorar Tours Virtuales
+                </a>
+            </div>
+            
+            <div class="demo-video reveal">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/77hJtIrMJ7g?si=ICVylR9M3lKcTyvh" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer" id="contacto">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3><i class="fas fa-map-marker-alt"></i> Contacto</h3>
+                <p><i class="fas fa-home"></i> Av. El Sol 123, Cusco, Perú</p>
+                <p><i class="fas fa-phone"></i> +51 984 123 456</p>
+                <p><i class="fas fa-envelope"></i> info@cuscoadvisorai.com</p>
+                
+                <div class="social-links">
+                    <a href="https://wa.me/51984123456" target="_blank" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://facebook.com" target="_blank" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3><i class="fas fa-link"></i> Enlaces Rápidos</h3>
+                <a href="#inicio">Inicio</a>
+                <a href="#paquetes">Paquetes Turísticos</a>
+                <a href="#demo">Demo Virtual</a>
+                <a href="#contacto">Reservas</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3><i class="fas fa-info-circle"></i> Información</h3>
+                <p><strong>Horario de Atención:</strong></p>
+                <p>Lunes a Sábado: 8:00 AM - 8:00 PM</p>
+                <p>Domingos: 9:00 AM - 5:00 PM</p>
+                <p style="margin-top: 1rem;">
+                    <i class="fas fa-certificate"></i> 
+                    Agencia autorizada por MINCETUR
+                </p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2025 Cusco Advisor AI. Todos los derechos reservados.</p>
+            <p>
+                Desarrollado con ❤️ por 
+                <span class="developer-credit">Jeremy Nina Monares</span>
+            </p>
+        </div>
+    </footer>
+    
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+        
+        const cards = document.querySelectorAll('.package-card');
+        const animateCards = () => {
+            cards.forEach((card, index) => {
+                const cardTop = card.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (cardTop < windowHeight - 100) {
+                    setTimeout(() => {
+                        card.classList.add('animate');
+                    }, index * 100);
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', animateCards);
+        animateCards();
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+       
+        (function(d, t) {
+            var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+            v.onload = function() {
+                window.voiceflow.chat.load({
+                verify: { projectID: '6915e7bfe28ebcf148cee895' },
+                url: 'https://general-runtime.voiceflow.com',
+                versionID: 'production',
+                voice: {
+                    url: "https://runtime-api.voiceflow.com"
+                }
+                });
+            }
+            v.src = "https://cdn.voiceflow.com/widget-next/bundle.mjs"; v.type = "text/javascript"; s.parentNode.insertBefore(v, s);
+        })(document, 'script');
+
+    </script>
+</body>
+</html>

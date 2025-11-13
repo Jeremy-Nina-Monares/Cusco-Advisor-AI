@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laguna Humantay Full Day | Cusco Advisor AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #C89B3F;
+            --secondary-color: #7B5E3B;
+            --accent-color: #6B9B8E;
+            --accent-warm: #D97642;
+            --dark-color: #2C2416;
+            --light-bg: #F7F4EF;
+            --white: #FFFFFF;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light-bg);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background: var(--dark-color);
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-back {
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-back:hover {
+            background: var(--accent-warm);
+            transform: translateY(-2px);
+        }
+        
+        .package-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(44, 36, 22, 0.5), rgba(123, 94, 59, 0.4)),
+                        url('https://www.machupicchubuspackers.com/datages.image/images/es_gallery/laguna-humantay-cusco0320240815-034534.jpg?q=80&w=2000') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .hero-price {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+        
+        .package-details {
+            max-width: 1200px;
+            margin: -80px auto 0;
+            padding: 0 5% 5%;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .detail-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(123, 94, 59, 0.15);
+            margin-bottom: 2rem;
+        }
+        
+        .alert-box {
+            background: #D1ECF1;
+            border-left: 4px solid #0C5460;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .alert-box strong {
+            color: #0C5460;
+        }
+        
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .detail-info {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .info-item i {
+            color: var(--accent-warm);
+        }
+        
+        .section-title {
+            color: var(--dark-color);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 1rem;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+        
+        .list-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .list-card {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+        
+        .list-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .list-card ul {
+            list-style: none;
+        }
+        
+        .list-card li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+        }
+        
+        .list-card li i {
+            color: var(--accent-warm);
+            margin-top: 0.3rem;
+        }
+        
+        .itinerary-item {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent-warm);
+        }
+        
+        .booking-section {
+            background: linear-gradient(135deg, var(--secondary-color), var(--dark-color));
+            color: var(--white);
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .booking-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .booking-section p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn-book {
+            background: var(--primary-color);
+            color: var(--dark-color);
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-book:hover {
+            background: var(--accent-warm);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(200, 155, 63, 0.3);
+        }
+        
+        .footer {
+            background: var(--dark-color);
+            color: var(--white);
+            padding: 2rem 5%;
+            text-align: center;
+        }
+        
+        .footer p {
+            opacity: 0.8;
+        }
+        
+        .developer-credit {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .detail-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .list-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-mountain"></i>
+                Cusco Advisor AI
+            </a>
+            <a href="index.html" class="nav-back">
+                <i class="fas fa-arrow-left"></i>
+                Volver a Inicio
+            </a>
+        </div>
+    </nav>
+    
+    <section class="package-hero">
+        <div class="hero-content">
+            <h1>Laguna Humantay Full Day</h1>
+            <p class="hero-price">$55 USD</p>
+        </div>
+    </section>
+    
+    <section class="package-details">
+        <div class="detail-card">
+            <div class="alert-box">
+                <strong>💧 La laguna más hermosa del Perú:</strong> Caminata mágica hacia una laguna turquesa al pie 
+                del nevado Salkantay (6,271 m.s.n.m.). Dificultad moderada-alta, ideal para amantes de la naturaleza.
+            </div>
+            
+            <div class="detail-header">
+                <div class="detail-info">
+                    <div class="info-item">
+                        <i class="far fa-clock"></i>
+                        <strong>1 día completo</strong>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-hiking"></i>
+                        <strong>Trekking moderado</strong>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-mountain"></i>
+                        <strong>4,200 m.s.n.m.</strong>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="section-title">Descripción del Tour</h2>
+            <p class="description">
+                Caminata mágica hacia una de las lagunas más hermosas del Perú al pie del nevado Salkantay. 
+                Agua turquesa rodeada de montañas nevadas. Dificultad moderada, aproximadamente 2 horas de ascenso. 
+                Ideal para fotografía y conexión con la naturaleza andina. Opción de cabalgata parcial disponible.
+            </p>
+            
+            <div class="list-section">
+                <div class="list-card">
+                    <h3><i class="fas fa-check-circle"></i> Incluye</h3>
+                    <ul>
+                        <li><i class="fas fa-angle-right"></i> Transporte completo</li>
+                        <li><i class="fas fa-angle-right"></i> Desayuno y almuerzo</li>
+                        <li><i class="fas fa-angle-right"></i> Guía bilingüe especializado</li>
+                        <li><i class="fas fa-angle-right"></i> Entrada a la laguna</li>
+                        <li><i class="fas fa-angle-right"></i> Bastones de trekking</li>
+                        <li><i class="fas fa-angle-right"></i> Oxígeno de emergencia</li>
+                    </ul>
+                </div>
+                
+                <div class="list-card">
+                    <h3><i class="fas fa-times-circle"></i> No Incluye</h3>
+                    <ul>
+                        <li><i class="fas fa-angle-right"></i> Caballo (opcional - $15 USD)</li>
+                        <li><i class="fas fa-angle-right"></i> Propinas</li>
+                        <li><i class="fas fa-angle-right"></i> Bebidas adicionales</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h2 class="section-title">Itinerario Detallado</h2>
+            <div class="itinerary-item">
+                <strong>04:30 a.m.:</strong> Recojo del hotel en Cusco.
+            </div>
+            <div class="itinerary-item">
+                <strong>07:00 a.m.:</strong> Desayuno en Mollepata.
+            </div>
+            <div class="itinerary-item">
+                <strong>08:30 a.m.:</strong> Inicio de la caminata hacia la laguna (2 horas aprox.).
+            </div>
+            <div class="itinerary-item">
+                <strong>10:30 a.m.:</strong> Llegada a la Laguna Humantay y tiempo libre para fotos.
+            </div>
+            <div class="itinerary-item">
+                <strong>12:00 p.m.:</strong> Descenso de retorno.
+            </div>
+            <div class="itinerary-item">
+                <strong>02:00 p.m.:</strong> Almuerzo buffet.
+            </div>
+            <div class="itinerary-item">
+                <strong>06:00 p.m.:</strong> Llegada a Cusco.
+            </div>
+        </div>
+        
+        <div class="detail-card booking-section">
+            <h2>Descubre la Laguna Turquesa</h2>
+            <p>Vive una experiencia mágica rodeado de nevados y naturaleza pura</p>
+            <a href="https://wa.me/51984123456?text=Hola,%20quiero%20reservar%20el%20tour%20Laguna%20Humantay" target="_blank" class="btn-book">
+                <i class="fab fa-whatsapp"></i>
+                Reservar por WhatsApp
+            </a>
+        </div>
+    </section>
+    
+    <script type="text/javascript">
+        (function(d, t) {
+            var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+            v.onload = function() {
+                window.voiceflow.chat.load({
+                verify: { projectID: '6915e7bfe28ebcf148cee895' },
+                url: 'https://general-runtime.voiceflow.com',
+                versionID: 'production',
+                voice: {
+                    url: "https://runtime-api.voiceflow.com"
+                }
+                });
+            }
+            v.src = "https://cdn.voiceflow.com/widget-next/bundle.mjs"; v.type = "text/javascript"; s.parentNode.insertBefore(v, s);
+        })(document, 'script');
+    </script>
+
+    <footer class="footer">
+        <p>© 2025 Cusco Advisor AI. Todos los derechos reservados.</p>
+        <p>Desarrollado con ❤️ por <span class="developer-credit">Jeremy Nina Monares</span></p>
+    </footer>
+</body>
+</html>
